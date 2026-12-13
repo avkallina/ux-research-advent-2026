@@ -150,7 +150,8 @@ dialog::backdrop{background:#04100ccc}
 @keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 .hear{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}
 .hear li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid #e6e8ee;border-radius:12px;padding:10px 12px;font-weight:600;line-height:1.4}
-.hear li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#f3d785,var(--gold2));color:var(--ink);font:700 15px "Playfair Display",Georgia,serif}
+.hear li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#f3d785,var(--gold2));color:var(--ink);font:700 15px/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;padding-bottom:1px}
+.hear li:has(>div:only-of-type){align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .kpi{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px}
 .kpi b{font:700 clamp(30px,4.4vw,40px)/1 "Playfair Display",Georgia,serif;color:var(--red)}
@@ -354,7 +355,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
    <a class="door" data-i="3" href="#d4" aria-label="Open door 4"><span class="num">4</span></a></div><div class="slot tall" style="grid-area:f" data-i="4">
    <div class="inside"><small>Podcast</small><b>Designing AI products — Vitaly Friedman</b></div>
    <a class="door" data-i="4" href="#d5" aria-label="Open door 5"><span class="num">5</span></a></div><div class="slot sm" style="grid-area:b" data-i="5">
-   <div class="inside"><small>Follow</small><b>Accounts and blogs I follow</b></div>
+   <div class="inside"><small>Follow</small><b>Accounts and blogs my team and I follow</b></div>
    <a class="door" data-i="5" href="#d6" aria-label="Open door 6"><span class="num">6</span></a></div><div class="slot wide soon" style="grid-area:j" data-i="6">
    <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
    <a class="door" data-i="6" href="#d7" aria-label="Open door 7"><span class="num">7</span></a></div><div class="slot big" style="grid-area:c" data-i="7">
@@ -466,11 +467,11 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
  </div></section>
 <section class="sc" id="d6" aria-label="Door 6"><div class="card">
   <a class="x" href="#" aria-label="Close">×</a>
-  <div class="top"><span class="tag">Follow</span><span class="date">My favourites · Instagram and blogs</span></div>
-  <div class="hrow"><span class="bign">6</span><h2>Accounts and blogs I follow</h2></div>
-  <p class="lead">Your feed can be a little design school. These accounts and blogs keep me curious all year — now they’re yours too.</p>
+  <div class="top"><span class="tag">Follow</span><span class="date">Team favourites · Instagram and blogs</span></div>
+  <div class="hrow"><span class="bign">6</span><h2>Accounts and blogs my team and I follow</h2></div>
+  <p class="lead">Your feed can be a little design school. These accounts and blogs keep me and the designers on my team curious all year — now they’re yours too.</p>
   <div><div class="fol"><div class="acc green"><div class="av" aria-hidden="true"><span>AC</span></div><b>@alexandertchristian</b><em>Instagram</em><p>A favourite account for a daily dose of visual inspiration.</p><a class="go green" href="https://www.instagram.com/alexandertchristian" target="_blank" rel="noopener">Follow ↗</a></div><div class="acc red"><div class="av" aria-hidden="true"><span>S</span></div><b>@synsation_</b><em>Instagram</em><p>Short, clear videos that break down UX design, software development and digital tools.</p><a class="go red" href="https://www.instagram.com/synsation_" target="_blank" rel="noopener">Follow ↗</a></div><div class="acc gold"><div class="av" aria-hidden="true"><span>UX</span></div><b>UX Collective</b><em>Blog</em><p>A design publication on Medium packed with stories on UX, product design and research.</p><a class="go gold" href="https://uxdesign.cc/" target="_blank" rel="noopener">Read ↗</a></div></div></div>
-  <p class="">A few social media accounts and blogs I’m subscribed to — follow them for a steady dose of inspiration between meetings.</p>
+  <p class="">A few social media accounts and blogs that my team’s designers and I are subscribed to — follow them for a steady dose of inspiration between meetings.</p>
   <p hidden=""></p>
   <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
   <p class="note" hidden=""></p>
@@ -567,12 +568,12 @@ const D=[
  w:'AI is now a baseline for running research, so human judgment becomes the differentiator: respondents named interpreting nuance and emotion, ethical decisions and framing research questions as the places people are still essential.',
  y:'The catch: demand is growing faster than the standards and support that keep research credible — product managers, marketers and market researchers are running more of their own studies.',
  q:'Where does your team sit in these numbers — and who outside research is running studies at your company?',
- links:[{l:'Read the report',u:'https://maze.co/resources/user-research-report/'},{l:'Key takeaways on the Maze blog',u:'https://maze.co/blog/future-user-research-2026/',k:'tert'}]},
+ links:[{l:'Read the report',u:'https://maze.co/resources/user-research-report/'}]},
 {tag:'Industry',when:'January → September 2026',src:'Listen Labs · Salesforce',
  t:'Listen Labs: from Series B to Salesforce',
  hook:'The research story of the year happened in a boardroom: an AI-interview startup went from a $500M valuation to a reported $2B acquisition in nine months.',
  media:'tl',tl:[['January 2026','$69M Series B','Led by Ribbit Capital, valuing the company at over $500M. Listen said it had already interviewed more than a million people with AI.'],['29 September 2026','Salesforce signs to acquire it','Terms weren’t disclosed; many outlets reported about $2B. Listen Labs joins Salesforce AI Labs to give its AI agents customer context.','hot']],
- w:'Listen Labs designs studies, recruits participants from its panel, runs AI-moderated interviews and analyses the answers — and, like Dovetail, also builds “digital twins” of customers.',
+ w:'Listen Labs designs studies, recruits participants from its panel, runs AI-moderated interviews and analyses the answers — and it also builds AI “digital twins” of customers.',
  y:'Why it matters: the voice of the customer is turning into context for CRM systems and AI agents, not just a researcher’s report.',
  q:'If customer insights live inside the CRM and AI agents, what becomes the researcher’s job?',
  links:[{l:'Read about the deal',u:'https://martech.org/salesforce-buys-ai-customer-research-startup-listen-labs/'}]},
@@ -599,25 +600,24 @@ const D=[
  links:[{l:'Spotify',u:'https://open.spotify.com/episode/5CzAulCEtZgIU1Lp3GcMT7?si=SYJNb4YZTdms6FEEG4oJ1w',k:'green'},
         {l:'YouTube',u:'https://www.youtube.com/watch?v=LPmOY2bcOjk&list=PLHN9Xnxn7keybZVMikX6srZ5ER-Lxcf58&index=11',k:'red'},
         {l:'Apple Podcasts',u:'https://podcasts.apple.com/sk/podcast/designing-ai-products-vitaly-friedman-72/id1619307049?i=1000767780031',k:'gold'}]},
-{tag:'Follow',when:'My favourites',src:'Instagram and blogs',
- t:'Accounts and blogs I follow',
- hook:'Your feed can be a little design school. These accounts and blogs keep me curious all year — now they’re yours too.',
+{tag:'Follow',when:'Team favourites',src:'Instagram and blogs',
+ t:'Accounts and blogs my team and I follow',
+ hook:'Your feed can be a little design school. These accounts and blogs keep me and the designers on my team curious all year — now they’re yours too.',
  media:'follow',
- w:'A few social media accounts and blogs I’m subscribed to — follow them for a steady dose of inspiration between meetings.',
+ w:'A few social media accounts and blogs that my team’s designers and I are subscribed to — follow them for a steady dose of inspiration between meetings.',
  y:'',
  q:'Which accounts or blogs would you add to this list?',
  links:[],
  accts:[{h:'@alexandertchristian',m:'AC',p:'Instagram',d:'A favourite account for a daily dose of visual inspiration.',u:'https://www.instagram.com/alexandertchristian',k:'green',b:'Follow'},
         {h:'@synsation_',m:'S',p:'Instagram',d:'Short, clear videos that break down UX design, software development and digital tools.',u:'https://www.instagram.com/synsation_',k:'red',b:'Follow'},
         {h:'UX Collective',m:'UX',p:'Blog',d:'A design publication on Medium packed with stories on UX, product design and research.',u:'https://uxdesign.cc/',k:'gold',b:'Read'}]},
-{tag:'Tool',when:'26 August 2026',src:'Dovetail',
- t:'Dovetail update: digital twins you can build today',
- hook:'Personas describe your customers; digital twins let you talk to them. Dovetail’s twins are chat-based replicas of a segment, persona or role, built from your own interviews, calls and tickets.',
- media:'list',list:{h:'Three twins worth trying',items:[['Research self-serve.','Point stakeholders to a twin of your completed research for repeat questions, and save researchers for questions only a new study can answer.'],['Concept check.','Upload a wireframe to a power-user twin for a quick read before you book usability sessions.'],['Internal expert.','Capture a colleague’s knowledge so the team can ask it while they’re away.']]},
- w:'Dovetail’s own tips: scope each twin narrowly to one segment, project or person; keep it fed with newly tagged data; and check that every answer cites its source conversation.',
- y:'And the most useful rule: if the twin can’t answer, that’s your signal that a real study is needed.',
- q:'How is a twin built from your own research different from the synthetic users behind door 4?',
- links:[{l:'Read the article',u:'https://dovetail.com/blog/9-digital-twins-you-can-build-today/'}]},
+{tag:'Conference',when:'23–25 September 2026',src:'Rosenfeld Media',
+ t:'Shift UX 2026: research as a skill, not a job title',
+ hook:'“Roles disappear. But the work matters more than ever.” That’s the premise of Rosenfeld’s new conference — and a provocation worth sitting with.',
+ media:'list',list:{h:'Four pillars of the conference',items:[['Sensemaking',''],['Research as strategy',''],['Human-centered tooling',''],['Operations as orchestration','']]},
+ w:'Curator Jemma Ahmed argues that research is being decoupled from the profession: it’s becoming a skill spread across roles, while organisations run as knowledge economies fed by specialists, lived experience and AI.',
+ y:'Her takeaway: the core skill — understanding human needs and reducing harm — is perennial. What changes is where a researcher adds value: helping the organisation make sense of all that knowledge and find the questions that really matter, whatever your title says.',
+ links:[{l:'Read the interview',u:'https://rosenfeldmedia.com/?p=279164'}]},
 {tag:'Essay',when:'2026',src:'UX Collective',
  t:'“Let AI have the average user”',
  hook:'AI can now tell you what the average user does on an average day — quickly and cheaply. So where should real research go? To the bad days, says this essay. I think it’s spot on.',
