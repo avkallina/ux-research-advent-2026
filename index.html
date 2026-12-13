@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX research advent calendar 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, a little luxurious — a gift box for people who do user research
+   IDEA: a printed cardboard advent box with two hinged side flaps, opened like a book
+   PICTURE: the triptych itself — flaps with red ribbons, bows, mistletoe and gold bells; teal doors in red-and-gold frames
+   COLOUR and TYPE: deep pine green, teal, Christmas red, foil gold; Playfair Display numbers and titles, Manrope text
+   LAYOUT: lights + title, triptych calendar (flaps hide on phones), progress, finale */
+:root{color-scheme:light dark;
+--bg:#0f2e25;--box:#1c4a3b;--box2:#173f32;--teal:#1f9a7f;--teal2:#178269;
+--red:#c42530;--red2:#951a23;--gold:#e0bd62;--gold2:#b48a34;--ink:#13251f;--snow:#f4f1e8;--muted:#b9d1c6;--card:#fffdf8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#0a211a;--muted:#9fbcaf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a211a;--muted:#9fbcaf}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--snow);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1280px;margin:0 auto}
+header{margin-bottom:24px}
+h1{font:700 clamp(32px,5vw,54px)/1.05 "Playfair Display",Georgia,serif;margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--muted);margin:10px 0 0;max-width:60ch}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{position:relative;z-index:1}
+.lights{display:block;width:100%;height:46px;margin:0 0 6px;overflow:visible}
+.lights .b{animation:tw 2.4s ease-in-out infinite}
+.lights .b:nth-of-type(3n){animation-delay:.8s}.lights .b:nth-of-type(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+
+/* the box: two flaps + board */
+.cal{display:grid;grid-template-columns:minmax(0,.26fr) minmax(0,1fr) minmax(0,.26fr);perspective:1800px;align-items:stretch}
+.wing{position:relative;background:linear-gradient(90deg,var(--box2),var(--box) 70%);box-shadow:inset 0 0 0 1px #ffffff12,0 30px 50px -30px #000c;overflow:hidden}
+.wing svg{position:absolute;inset:0;width:100%;height:100%}
+.wing.l{transform:rotateY(16deg);transform-origin:right center;border-radius:10px 2px 2px 10px}
+.wing.r{transform:rotateY(-16deg);transform-origin:left center;border-radius:2px 10px 10px 2px;background:linear-gradient(270deg,var(--box2),var(--box) 70%)}
+.wing.l::after,.wing.r::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#0004,transparent)}
+.wing.l::after{right:0;transform:scaleX(-1)}.wing.r::after{left:0}
+.board{position:relative;background:var(--box);border-radius:3px;padding:clamp(12px,1.8vw,22px);box-shadow:inset 0 0 0 1px #ffffff12,inset 0 0 40px #0005,0 30px 60px -30px #000c;
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,clamp(100px,11vw,150px));gap:clamp(8px,1.1vw,14px);
+ grid-template-areas:"a a b c c d" "a a e c c d" "f g g h i i" "f g g h j j"}
+
+/* doors */
+.slot{position:relative;z-index:1;perspective:2400px;border-radius:4px;background:#0c241c;box-shadow:inset 0 3px 10px #000c;cursor:pointer}
+.inside{position:absolute;inset:0;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:end;gap:4px;color:var(--ink);overflow:hidden;
+ background:linear-gradient(135deg,#f7e6a8,#d2ad55 42%,#f4dd96 58%,#b98f3c)}
+.inside b{font:700 14px/1.25 Manrope,sans-serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.inside small{font-size:13px;color:#6e2a12;font-weight:700}
+.inside small{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inside b{min-height:0;overflow-wrap:anywhere;hyphens:auto}
+.sm .inside,.tall .inside{padding:10px 10px 10px 12px}
+.slot.open.sm .inside,.slot.open.tall .inside{padding-left:18px}
+.sm .inside small,.tall .inside small{font-size:12px}
+.sm .inside b{font-size:12.5px;line-height:1.25;-webkit-line-clamp:3}
+.tall .inside b{font-size:13px;line-height:1.25;-webkit-line-clamp:7}
+.slot.soon .inside{background:linear-gradient(135deg,#e9e1c6,#c9b983 50%,#e6dbb7)}
+.door{position:absolute;inset:0;border-radius:4px;border:0;cursor:pointer;transform-origin:left center;transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+ display:grid;place-items:center;padding:0;color:var(--ink);
+ background:radial-gradient(circle,var(--gold) 1.4px,transparent 1.9px) 0 0/8px 8px,linear-gradient(var(--red),var(--red2));
+ box-shadow:0 2px 0 #0003,0 10px 18px -8px #000a}
+.door::before{content:"";position:absolute;inset:clamp(8px,.9vw,12px);border-radius:2px;
+ background:linear-gradient(160deg,var(--teal),var(--teal2));border:2px solid var(--gold);box-shadow:0 0 0 3px var(--red2),0 0 0 4.5px var(--gold)}
+.door::after{content:"";position:absolute;inset:3px;border:1.5px solid var(--gold);border-radius:3px;opacity:.85}
+.num{position:relative;z-index:1;font:700 clamp(32px,4.2vw,54px)/1 "Playfair Display",Georgia,serif;color:var(--ink)}
+.big .num{font-size:clamp(60px,9vw,118px)}.sm .num{font-size:clamp(28px,3.2vw,42px)}
+.big .inside b{font-size:clamp(15px,1.6vw,20px);-webkit-line-clamp:5}
+.slot.red .num{color:#f3d785;text-shadow:0 1px 0 #7a5a1c}
+.slot:is([data-i="9"],[data-i="2"],[data-i="4"]) .door::before{background:linear-gradient(160deg,#d8323c,#a81e27)}
+.slot:is([data-i="9"],[data-i="2"],[data-i="4"]) .num{color:#f3d785;text-shadow:0 1px 0 #5e1015}
+.slot:not(.open) .door:hover{box-shadow:0 2px 0 #0003,0 16px 26px -8px #000c;transform:rotateY(-9deg)}
+.slot.open .door{transform:rotateY(-90deg);opacity:0;box-shadow:none;pointer-events:none;
+ transition:transform .55s cubic-bezier(.5,0,.75,.4),opacity .15s .45s}
+/* the folded-back door: a slim red-and-gold flap on the hinge */
+.slot::after{content:"";position:absolute;top:0;bottom:0;left:0;width:9px;z-index:2;border-radius:4px 0 0 4px;pointer-events:none;
+ background:radial-gradient(circle,var(--gold) 1.2px,transparent 1.7px) 0 0/6px 6px,linear-gradient(90deg,var(--red2),var(--red));
+ box-shadow:inset -1.5px 0 0 var(--gold),3px 0 8px -2px #0008;transform:scaleX(0);transform-origin:left;transition:transform .25s .5s}
+.slot.open::after{transform:scaleX(1)}
+.slot.open .inside{padding-left:22px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--muted);font-size:14px;align-items:center}
+#prog{color:var(--gold);font-weight:700}
+.reset{font:600 14px Manrope,sans-serif;border:1.5px solid #ffffff40;background:none;color:var(--snow);min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
+
+/* card */
+dialog{border:0;padding:0;border-radius:14px;max-width:min(620px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px #000c;border-top:8px solid var(--red)}
+dialog::backdrop{background:#04100ccc}
+.card{padding:clamp(22px,4vw,36px);position:relative}
+.card .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding-right:44px}
+.tag{background:var(--teal2);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.date{font-size:14px;color:#5b6b64;font-weight:600}
+.bign{margin-left:auto;font:700 38px/1 "Playfair Display",Georgia,serif;color:var(--red)}
+.hrow{display:flex;align-items:baseline;gap:14px}.hrow .bign{margin-left:0;flex:none}.hrow h2{flex:1}
+.card .top{display:none}.card .hrow{padding-right:40px}
+.card h2{font:700 clamp(24px,3.4vw,32px)/1.12 "Playfair Display",Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.card p{margin:0 0 14px;max-width:62ch}
+.ask{background:#eaf4ef;border-left:4px solid var(--teal);border-radius:8px;padding:14px 16px;margin:18px 0}
+.ask strong{display:block;font-size:13px;color:var(--teal2);margin-bottom:4px}
+.actions{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:20px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:8px}.go.alt{background:var(--teal2)}.go.gold{background:var(--gold);color:var(--ink)}.go.green{background:var(--teal2)}.go.red{background:var(--red)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:24px;color:var(--ink);cursor:pointer}
+.ghost{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #13251f30;background:none;font:600 14px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.nav{display:flex;gap:8px;margin-left:auto}
+.lead{font-size:18px;line-height:1.45;font-weight:600;margin:0 0 16px;color:var(--ink)}
+.cred{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 168px;background:#fff;border:1px solid #e6e8ee;border-radius:16px;margin:0 0 16px;box-shadow:0 10px 24px -18px #0005;overflow:hidden}
+.cred-main{padding:18px 22px 20px}
+.cred-kicker{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.02em;margin-bottom:10px}
+.cred-stub{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 18px 18px 22px;background:#fdf1d6;border-left:2px dashed #d9b35a;color:#5a4214;font-size:13.5px;line-height:1.4}
+.cred-stub b{font-size:14px;color:#3d2c0a}
+.cred-stub .cam{width:26px;height:26px;color:#b48a34}
+.cred-stub::before,.cred-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--card);border:1px solid #e6e8ee}
+.cred-stub::before{top:-11px}.cred-stub::after{bottom:-11px}
+@media(max-width:560px){.cred-n{font-size:42px}.cred-top{gap:10px}.coin.big{width:46px;height:46px}.cred{grid-template-columns:1fr}.cred-stub{border-left:0;border-top:2px dashed #d9b35a;padding:16px 22px}.cred-stub::before,.cred-stub::after{top:-11px;bottom:auto}.cred-stub::before{left:-11px}.cred-stub::after{left:auto;right:-11px}}
+.cred-top{display:flex;align-items:center;gap:14px}
+.coin{display:inline-block;flex:none}.coin svg{display:block;width:100%;height:100%}
+.coin.big{width:56px;height:56px;perspective:300px}.coin.big svg{filter:drop-shadow(0 4px 6px #e59a0055);animation:flip 1.1s .2s cubic-bezier(.3,.6,.3,1) both}
+.coin.sm{width:20px;height:20px;vertical-align:-4px;margin-left:4px}
+@keyframes flip{from{transform:rotateY(0) translateY(-10px);opacity:0}60%{opacity:1}to{transform:rotateY(720deg) translateY(0)}}
+.cred-n{font:600 52px/1 Manrope,sans-serif;color:#33334d;padding-right:6px}
+.cred-l{margin-left:4px;display:flex;flex-direction:column;font-weight:700;color:#33334d;font-size:16px;line-height:1.25}
+.cred-l small{font-weight:500;color:#6b6f80;font-size:13px}
+.cred-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;background:#f6f7f9;border-radius:10px}
+.cred-row b{display:block;font-weight:600;color:#33334d;font-size:15px}.cred-row small{color:#6b6f80;font-size:13px}
+.cred-plus{font-weight:600;color:#33334d;white-space:nowrap;font-size:16px}
+.vid{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:0 0 16px;background:#0c241c}
+.vid+.vlink{margin:-4px 0 18px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vposter{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-decoration:none;color:#fff;text-align:center;padding:16px;
+ background:radial-gradient(circle at 30% 20%,#1f9a7f55,transparent 60%),linear-gradient(160deg,#173f32,#0c241c);box-shadow:inset 0 0 0 2px var(--gold)}
+.play{width:68px;height:68px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #ffffff30;position:relative}
+.play::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+.vt{font:700 clamp(18px,2.4vw,24px)/1.2 "Playfair Display",Georgia,serif}.vt small{display:block;margin-top:6px;font:700 14px Manrope,sans-serif;color:var(--gold)}
+.pod{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;padding:18px;margin:0 0 16px;border-radius:14px;color:#fff;
+ background:radial-gradient(circle at 85% 0,#1f9a7f66,transparent 55%),linear-gradient(150deg,#173f32,#0c241c);box-shadow:inset 0 0 0 2px var(--gold)}
+.cover{position:relative;width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;
+ background:repeating-radial-gradient(circle,#1a1a1a 0 2px,#262626 2px 4px);box-shadow:0 10px 24px -8px #000c}
+.cover::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#0c241c 0 7%,var(--red) 8%,var(--red2))}
+.cover b{position:relative;font:700 19px/1 "Playfair Display",Georgia,serif;color:#f3d785}
+.pmeta small{display:block;font-size:13px;color:var(--gold);font-weight:800}
+.pmeta strong{display:block;font:700 clamp(19px,2.4vw,23px)/1.15 "Playfair Display",Georgia,serif;margin:4px 0 2px}
+.pmeta span{font-size:13px;color:#b9d1c6}
+.wave{display:flex;align-items:center;gap:3px;height:34px;margin-top:12px}
+.wave i{flex:1;max-width:5px;border-radius:3px;background:var(--gold);animation:wv 1.2s ease-in-out infinite alternate;transform-origin:center}
+@keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.hear{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.hear li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid #e6e8ee;border-radius:12px;padding:10px 12px;font-weight:600;line-height:1.4}
+.hear li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#f3d785,var(--gold2));color:var(--ink);font:700 15px "Playfair Display",Georgia,serif}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font:700 clamp(30px,4.4vw,40px)/1 "Playfair Display",Georgia,serif;color:var(--red)}
+.kpi span{font-weight:700;font-size:14px;line-height:1.3}
+.kpi small{color:#5b6b64;font-size:12.5px}
+.tl{list-style:none;margin:0 0 16px;padding:0 0 0 18px;border-left:2px dashed var(--gold2);display:grid;gap:12px}
+.tl li{position:relative;background:#fff;border:1px solid #e6e8ee;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.tl li::before{content:"";position:absolute;left:-26px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--card)}
+.tl li.hot::before{background:var(--red)}
+.tl-d{font-size:12.5px;font-weight:800;color:var(--teal2)}
+.tl li b{display:block;font:700 18px/1.2 "Playfair Display",Georgia,serif;margin-bottom:2px}
+.tl li div{font-size:14.5px;line-height:1.45}
+.quiz{display:grid;gap:12px;margin:0 0 16px}
+.qq{border:1px solid #e6e8ee;border-radius:14px;background:#fff;padding:12px 14px;margin:0;min-width:0}
+.qq legend{display:flex;gap:10px;align-items:flex-start;font-weight:700;line-height:1.35;padding:0;float:left;width:100%;margin-bottom:10px}
+.qq legend span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#f3d785,var(--gold2));font:700 14px "Playfair Display",Georgia,serif}
+.qo{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.qb{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #13251f26;background:#fff;font:600 14px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.qb:hover:not(:disabled){border-color:var(--teal)}
+.qb:disabled{cursor:default;opacity:.65}
+.qb.ok{background:var(--teal2);border-color:var(--teal2);color:#fff;opacity:1}
+.qb.no{background:var(--red);border-color:var(--red);color:#fff;opacity:1}
+.qf{margin:10px 0 0;font-size:14px;color:#3d4a44}
+.qs{margin:0;font:700 18px/1.3 "Playfair Display",Georgia,serif;color:var(--red)}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.hear-h{font:800 13px Manrope,sans-serif;color:var(--teal2);margin:0 0 8px}
+@media(max-width:480px){.pod{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px}.cover{width:76px}.cover b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+.fol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.acc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px 16px;border-radius:14px;background:#fff;border:1px solid #e6e8ee;box-shadow:0 10px 24px -18px #0005}
+.av{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--red),var(--teal),var(--gold));margin-bottom:6px}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;color:#fff;font:700 22px "Playfair Display",Georgia,serif}
+.acc.green .av span{background:linear-gradient(150deg,var(--teal),var(--teal2))}.acc.red .av span{background:linear-gradient(150deg,#d8323c,var(--red2))}.acc.gold .av span{background:linear-gradient(150deg,#f3d785,var(--gold2));color:var(--ink)}
+.acc b{font-size:15px;overflow-wrap:anywhere}.acc em{font-style:normal;font-size:12px;font-weight:800;color:#5b6b64;background:#f3efe2;border-radius:999px;padding:2px 10px}
+.acc p{font-size:13.5px;line-height:1.45;margin:4px 0 8px;flex:1}
+.acc .go{min-height:40px;font-size:14px;padding:0 18px;white-space:nowrap}
+@media(max-width:600px){.fol{grid-template-columns:1fr}.acc{display:grid;grid-template-columns:64px minmax(0,1fr);text-align:left;align-items:center;column-gap:14px;row-gap:4px;padding:14px}
+ .av{width:64px;height:64px;grid-row:span 3;margin:0}.acc em{justify-self:start}.acc p{margin:0}.acc .go{grid-column:1/-1;justify-content:center;margin-top:6px}}
+.bell{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:16px 18px 14px;margin:0 0 16px}
+.bell svg{display:block;width:100%;height:auto}
+.bkey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;font-size:13.5px;line-height:1.35}
+.bkey div{display:flex;gap:8px;align-items:flex-start}.bkey i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:2px}
+.bkey b{display:block;font-size:14px}
+.bad{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bad span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#fbe9ea;color:var(--red2);font-weight:700;font-size:14px}
+.bad span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #c4253033}
+@media(max-width:480px){.bkey{grid-template-columns:1fr}}
+.story{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.story li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid #e6e8ee;border-radius:12px;padding:10px 12px;line-height:1.45}
+.story li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#f3d785,var(--gold2));color:var(--ink);font:700 15px "Playfair Display",Georgia,serif}
+.story b{display:block;font-size:14px;color:var(--teal2)}
+.fine{font-size:13px;line-height:1.45;color:#6b7a73}
+.note{background:#fdf1d6;border:1.5px dashed var(--gold2);border-radius:10px;padding:12px 14px;font-weight:700;margin:16px 0}
+.tert{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--teal2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pr{margin:18px 0;border:1.5px solid #13251f1f;border-radius:10px;overflow:hidden}
+.pr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;background:#f3efe2}
+.pr-h strong{font-size:13px;color:var(--teal2)}
+.copy{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--teal2);color:#fff;font:700 14px Manrope,sans-serif;cursor:pointer}
+.pr pre{margin:0;padding:14px;max-height:260px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;background:#fff}
+dialog{max-height:92vh;overflow:auto}
+a.door{text-decoration:none}
+.sc{display:none;position:fixed;inset:0;z-index:50;background:#04100ccc;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px}
+.sc:target{display:block}
+.sc .card{background:var(--card);color:var(--ink);max-width:620px;margin:3vh auto;border-radius:14px;border-top:8px solid var(--red)}
+.sc a.x{display:grid;place-items:center;text-decoration:none}
+.sc .nav a{display:inline-grid;place-items:center;text-decoration:none}
+.desk-off{padding:14px 16px;background:#f3efe2;border-radius:12px;margin:0 0 16px;font-size:14px;color:#5b6b64}
+.evr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.evr figure{margin:0;border-radius:12px;overflow:hidden;border:1.5px solid #13251f1f;background:#fff}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.zoom::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:8px;background:#13251fcc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/16px no-repeat}
+.lb{position:fixed;inset:0;z-index:20;background:#04100cf0;display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px #000a}
+.lbx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;cursor:pointer}
+.evr img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.evr figcaption{padding:8px 12px;font-size:13px;color:#5b6b64}.evr figcaption b{display:block;font-size:15px;color:var(--ink)}
+.evr .re figcaption b{color:var(--red)}.evr .ex figcaption b{color:var(--teal2)}
+@media(max-width:520px){.evr{grid-template-columns:1fr}}
+.st{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.st h3.gh{color:var(--gold2)}
+.st h3{font:800 13px Manrope,sans-serif;color:var(--teal2);margin:0 0 10px}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px}
+.mo div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
+.mo i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--teal)}
+
+.mo span{font-size:12px;font-weight:700;color:var(--ink)}
+.ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:4px;font-size:11.5px;color:#5b6b64;text-align:center}
+.ar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5em;gap:6px 10px;align-items:center;font-size:14px}
+.ar b{font-weight:600}.ar em small{font-weight:600;color:#5b6b64;font-size:12px}.ar em{font-style:normal;font-weight:800;text-align:right;white-space:nowrap}
+.ar .bar{height:14px;border-radius:999px;background:#eef1ee;overflow:hidden}.ar .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px}
+.st+.st{margin-top:-4px}
+@media(max-width:480px){.mo span{font-size:10px}.ml{font-size:10px}.ar{grid-template-columns:minmax(0,1fr) 5em}.ar .bar{grid-column:1/-1;order:3}}
+.desk{border:1.5px solid #13251f1f;border-radius:12px;overflow:hidden;margin:0 0 16px;background:#cfc8bd}
+.desk iframe{display:block;width:100%;height:clamp(320px,52vh,460px);border:0}
+.desk-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 8px 8px 14px;background:#f3efe2;font-size:13px;color:#5b6b64}
+dialog.wide{max-width:96vw}
+dialog.wide .desk iframe{height:72vh}
+
+/* finale */
+.finale{margin-top:24px;background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;border-radius:16px;padding:clamp(22px,4vw,40px);box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 7px var(--red2),inset 0 0 0 8.5px var(--gold);animation:pop .6s cubic-bezier(.2,.8,.2,1.2)}
+.fin-in{display:flex;gap:clamp(16px,3vw,32px);align-items:flex-start}
+.finale h2{font:700 clamp(26px,3.6vw,38px)/1.1 "Playfair Display",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+.finale p{margin:0 0 10px;max-width:64ch;font-size:17px}
+.finale .hint{opacity:.9;font-size:15px}
+.star{flex:none;width:clamp(56px,8vw,88px);aspect-ratio:1;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.pc{position:relative;margin-top:34px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fffdf6;color:var(--ink);border-radius:6px;padding:clamp(20px,3vw,32px);
+ box-shadow:0 24px 40px -24px #000c,0 0 0 1px #00000010;transform:rotate(-.6deg);
+ background-image:repeating-linear-gradient(135deg,var(--red) 0 12px,#fff 12px 24px,var(--teal2) 24px 36px,#fff 36px 48px);background-size:100% 8px;background-repeat:no-repeat;background-position:top}
+.pc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:inherit;background-position:bottom;border-radius:0 0 6px 6px}
+.pc-l{padding-right:clamp(16px,3vw,32px);border-right:1.5px solid #13251f22}
+.pc-hi{font:700 italic clamp(26px,3.6vw,36px)/1.1 "Playfair Display",Georgia,serif;color:var(--red);margin:6px 0 12px}
+.pc-msg{margin:0 0 16px;max-width:46ch;font-size:16px}
+.pc-sig{margin:0;font:700 22px/1.2 "Playfair Display",Georgia,serif}
+.pc-sig small{display:block;font:600 13px Manrope,sans-serif;color:#5b6b64;margin-top:2px}
+.pc-r{position:relative;padding-left:clamp(16px,3vw,32px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:210px}
+.pc-stamp{position:absolute;top:4px;right:0;width:74px;height:88px;background:linear-gradient(160deg,var(--teal),var(--teal2));display:grid;place-items:center;align-content:center;gap:4px;border:5px dotted #fffdf6;box-shadow:0 0 0 1px #13251f18,0 4px 8px -4px #0006;transform:rotate(3deg)}
+.pc-stamp .star{width:30px;height:30px}
+.pc-stamp b{font:700 14px "Playfair Display",Georgia,serif;color:#f3d785}
+.pc-pm{position:absolute;top:30px;right:50px;width:96px;height:96px;border-radius:50%;border:2px solid #951a2366;display:grid;place-items:center;transform:rotate(-14deg);pointer-events:none}
+.pc-pm span{font:800 9px/1.3 Manrope,sans-serif;color:#951a2399;text-align:center;width:70px;letter-spacing:.04em}
+.pc-to{display:grid;gap:2px;border-bottom:1.5px solid #13251f22;padding-bottom:8px}
+.pc-to small{font-weight:800;font-size:12px;color:var(--teal2)}
+.pc-to span{font:700 italic 18px "Playfair Display",Georgia,serif}
+.pc-li{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:#0a66c2;color:#fff;font-weight:800;text-decoration:none}
+.pc-li svg{width:20px;height:20px;color:#fff}.pc-li svg rect{fill:#fff}.pc-li svg path{fill:#0a66c2}
+.pc-li:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.pc{grid-template-columns:1fr;transform:none}.pc-l{border-right:0;border-bottom:1.5px solid #13251f22;padding:0 0 18px}.pc-r{padding:18px 0 0;min-height:200px}.pc-pm{right:60px}}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+
+@media(max-width:900px){.cal{grid-template-columns:minmax(0,.18fr) minmax(0,1fr) minmax(0,.18fr)}}
+@media(max-width:700px){.cal{grid-template-columns:1fr}.wing{display:none}
+ .board{border-radius:10px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(12,104px);
+ grid-template-areas:"a a" "a a" "b d" "e d" "c c" "c c" "f h" "f h" "g g" "g g" "i i" "j j"}}
+.ribbon-m{display:none;height:64px;margin-bottom:-30px;position:relative;z-index:2}
+@media(max-width:700px){.ribbon-m{display:block}}
+.ribbon-m svg{display:block;width:100%;height:100%}
+@media(max-width:600px){.fin-in{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.finale{animation:none}.snow{display:none}.lights .b{animation:none}.coin.big svg{animation:none}}
+.sub a.by{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.sub a.by:hover{color:#f3d785}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#e2434c"/><stop offset=".5" stop-color="#c42530"/><stop offset="1" stop-color="#8f1820"/></linearGradient>
+  <linearGradient id="ribh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2434c"/><stop offset=".5" stop-color="#c42530"/><stop offset="1" stop-color="#8f1820"/></linearGradient>
+  <linearGradient id="bell" x1="0" x2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".5" stop-color="#d8b458"/><stop offset="1" stop-color="#9c7428"/></linearGradient>
+ </defs>
+ <symbol id="bowonly" viewBox="0 0 200 130" overflow="visible">
+  <path d="M96 42 66 118l14-7 8 14 12-80z" fill="#a81e27" stroke="#e0bd62" stroke-width="1.4"/>
+  <path d="M104 42l30 76-14-7-8 14-12-80z" fill="#b8212b" stroke="#e0bd62" stroke-width="1.4"/>
+  <path d="M100 40C82 8 40-4 26 14c-10 14 18 36 74 32z" fill="#d42a35" stroke="#e0bd62" stroke-width="1.6"/>
+  <path d="M100 40c18-32 60-44 74-26 10 14-18 36-74 32z" fill="#c42530" stroke="#e0bd62" stroke-width="1.6"/>
+  <path d="M98 40C82 22 56 14 44 20M102 40c16-18 42-26 54-20" stroke="#e0bd62" stroke-width="1.2" fill="none" opacity=".8"/>
+  <ellipse cx="100" cy="42" rx="10" ry="9" fill="#e0353f" stroke="#e0bd62" stroke-width="1.6"/>
+ </symbol>
+ <symbol id="garland" viewBox="0 0 200 260" width="200" height="260" overflow="visible">
+  <g fill="none" stroke="#e0bd62" stroke-width="1.3"><path d="M100 50v100M100 70l-22 40M100 80l24 36M100 100l-30 30M100 110l28 26"/></g>
+  <g stroke="#e0bd62" stroke-width="1">
+   <ellipse cx="80" cy="96" rx="6" ry="17" transform="rotate(30 80 96)" fill="#2f7a5c"/>
+   <ellipse cx="122" cy="104" rx="6" ry="17" transform="rotate(-32 122 104)" fill="#8fc9b1"/>
+   <ellipse cx="72" cy="126" rx="6" ry="16" transform="rotate(48 72 126)" fill="#8fc9b1"/>
+   <ellipse cx="128" cy="134" rx="6" ry="16" transform="rotate(-46 128 134)" fill="#2f7a5c"/>
+   <ellipse cx="92" cy="146" rx="5.5" ry="15" transform="rotate(14 92 146)" fill="#3e8f6e"/>
+   <ellipse cx="110" cy="150" rx="5.5" ry="15" transform="rotate(-14 110 150)" fill="#a8d8c3"/>
+   <ellipse cx="88" cy="78" rx="5" ry="13" transform="rotate(20 88 78)" fill="#a8d8c3"/>
+   <ellipse cx="113" cy="80" rx="5" ry="13" transform="rotate(-20 113 80)" fill="#3e8f6e"/>
+  </g>
+  <g fill="#fff" stroke="#c9d6cf" stroke-width=".8"><circle cx="97" cy="92" r="3.2"/><circle cx="104" cy="96" r="3.2"/><circle cx="100" cy="124" r="3.2"/><circle cx="94" cy="128" r="3"/></g>
+  <path d="M84 150v26M118 154v40" stroke="#c42530" stroke-width="2"/>
+  <g transform="translate(84 196)"><path d="M-17 12C-17-6-10-18 0-18S17-6 17 12l4 6h-42z" fill="url(#bell)" stroke="#8a6420" stroke-width="1"/><path d="M-15 2h30M-16 9h32" stroke="#9c7428" stroke-width="1.4"/><circle cy="20" r="3.5" fill="#9c7428"/></g>
+  <g transform="translate(118 214) scale(.85)"><path d="M-17 12C-17-6-10-18 0-18S17-6 17 12l4 6h-42z" fill="url(#bell)" stroke="#8a6420" stroke-width="1"/><path d="M-15 2h30M-16 9h32" stroke="#9c7428" stroke-width="1.4"/><circle cy="20" r="3.5" fill="#9c7428"/></g>
+  <use href="#bowonly" x="0" y="0" width="200" height="130"/>
+ </symbol>
+</svg>
+<main class="band">
+<svg class="lights" id="lights" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header>
+ <h1>UX research <em>advent calendar</em> 2026</h1>
+ <p class="sub">Ten doors with some of the year’s best things in user research and discovery, picked by <a class="by" href="https://www.linkedin.com/in/anna-kallina/" target="_blank" rel="noopener">Anna Kallina</a>. Open them in any order — and open all ten for a little surprise at the end.</p>
+</header>
+
+<div class="ribbon-m" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="xMinYMid meet"><rect x="0" y="16" width="360" height="10" fill="url(#ribh)"/><use href="#bowonly" x="-40" y="0" width="200" height="64"/></svg></div>
+<div class="cal">
+ <div class="wing l"><svg viewBox="0 0 200 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="94" y="0" width="12" height="900" fill="url(#rib)"/>
+  <use href="#garland" y="40"/><use href="#garland" y="340"/><use href="#garland" y="640"/>
+ </svg></div>
+ <section class="board" id="board" aria-label="Advent calendar doors"><div class="slot big red soon" style="grid-area:a" data-i="0">
+   <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
+   <a class="door" data-i="0" href="#d1" aria-label="Open door 1"><span class="num">1</span></a></div><div class="slot tall soon" style="grid-area:h" data-i="1">
+   <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
+   <a class="door" data-i="1" href="#d2" aria-label="Open door 2"><span class="num">2</span></a></div><div class="slot tall red" style="grid-area:d" data-i="2">
+   <div class="inside"><small>Video</small><b>Don’t Outsource Analysis to AI</b></div>
+   <a class="door" data-i="2" href="#d3" aria-label="Open door 3"><span class="num">3</span></a></div><div class="slot big soon" style="grid-area:g" data-i="3">
+   <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
+   <a class="door" data-i="3" href="#d4" aria-label="Open door 4"><span class="num">4</span></a></div><div class="slot tall" style="grid-area:f" data-i="4">
+   <div class="inside"><small>Podcast</small><b>Designing AI products — Vitaly Friedman</b></div>
+   <a class="door" data-i="4" href="#d5" aria-label="Open door 5"><span class="num">5</span></a></div><div class="slot sm" style="grid-area:b" data-i="5">
+   <div class="inside"><small>Follow</small><b>Accounts and blogs I follow</b></div>
+   <a class="door" data-i="5" href="#d6" aria-label="Open door 6"><span class="num">6</span></a></div><div class="slot wide soon" style="grid-area:j" data-i="6">
+   <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
+   <a class="door" data-i="6" href="#d7" aria-label="Open door 7"><span class="num">7</span></a></div><div class="slot big" style="grid-area:c" data-i="7">
+   <div class="inside"><small>Essay</small><b>“Let AI have the average user”</b></div>
+   <a class="door" data-i="7" href="#d8" aria-label="Open door 8"><span class="num">8</span></a></div><div class="slot wide red soon" style="grid-area:i" data-i="8">
+   <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
+   <a class="door" data-i="8" href="#d9" aria-label="Open door 9"><span class="num">9</span></a></div><div class="slot sm red soon" style="grid-area:e" data-i="9">
+   <div class="inside"><small>Coming soon</small><b>Still wrapping this one</b></div>
+   <a class="door" data-i="9" href="#d10" aria-label="Open door 10"><span class="num">10</span></a></div></section>
+ <div class="wing r"><svg viewBox="0 0 200 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="94" y="0" width="12" height="900" fill="url(#rib)"/>
+  <use href="#garland" y="160"/><use href="#garland" y="460"/>
+ </svg></div>
+</div>
+
+<div class="legend"><span id="prog"></span><span>Opened doors stay open in your browser.</span><button class="reset" id="reset">Close all doors</button></div>
+<section class="finale" id="finale" hidden aria-live="polite">
+ <div class="fin-in">
+  <span class="star" aria-hidden="true"></span>
+  <div>
+   <h2>Your turn: your best finding of 2026</h2>
+   <p>You’ve opened every door — thank you! Now pass it on: share one or two of your own research findings from this year with your team. An interview insight, a method that worked, a surprising user quote, or a failure that taught you a lot.</p>
+   <p class="hint">Not sure what to post? Try: “The thing that surprised me most this year was…”, “A method I’d use again in 2027 is…”, or “One thing I’d never do again is…”.</p>
+  </div>
+ </div>
+</section>
+<section class="pc" aria-label="Postcard from the author">
+ <div class="pc-l">
+  <p class="pc-hi">Season’s greetings!</p>
+  <p class="pc-msg">I put this calendar together for everyone who spends their days listening to users. Thanks for opening the doors — I hope a few of them made it into your 2027 plans.</p>
+  <p class="pc-sig">Anna Kallina<small>UX Research &amp; Design Lead</small></p>
+ </div>
+ <div class="pc-r">
+  <div class="pc-stamp" aria-hidden="true"><span class="star"></span><b>2026</b></div>
+  <div class="pc-pm" aria-hidden="true"><span>UX RESEARCH · DEC 2026</span></div>
+  <div class="pc-to"><small>To</small><span>everyone who does user research</span></div>
+  <a class="pc-li" id="pcli" href="https://www.linkedin.com/in/anna-kallina/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7.2 9.6h-2.4V18h2.4V9.6zM6 5.9a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM18.9 13.3c0-2.4-1.3-3.9-3.4-3.9-1.2 0-2 .6-2.4 1.3V9.6h-2.3V18h2.4v-4.3c0-1.1.4-2 1.6-2 1.1 0 1.3 1 1.3 2.1V18h2.4v-4.7z" fill="#fff"/></svg>Connect on LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+
+<div id="nojs">
+<section class="sc" id="d1" aria-label="Door 1"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Coming soon</span><span class="date"></span></div>
+  <div class="hrow"><span class="bign">1</span><h2>Still wrapping this one</h2></div>
+  <p class="lead" hidden=""></p>
+  <div></div>
+  <p class="">This door doesn’t have its surprise inside yet. Check back in a few days.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d2" aria-label="Door 2"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Coming soon</span><span class="date"></span></div>
+  <div class="hrow"><span class="bign">2</span><h2>Still wrapping this one</h2></div>
+  <p class="lead" hidden=""></p>
+  <div></div>
+  <p class="">This door doesn’t have its surprise inside yet. Check back in a few days.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d3" aria-label="Door 3"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Video</span><span class="date">26 January 2026 · NNgroup on YouTube</span></div>
+  <div class="hrow"><span class="bign">3</span><h2>Don’t Outsource Analysis to AI</h2></div>
+  <p class="lead" hidden=""></p>
+  <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/ktMVQWdes8Y?start=3&amp;rel=0" title="Don’t Outsource Analysis to AI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></div><div class="vlink"><a class="go" href="https://www.youtube.com/watch?v=ktMVQWdes8Y&amp;t=3s" target="_blank" rel="noopener">Open on YouTube ↗</a></div></div>
+  <p class="">A short Nielsen Norman Group video on the risks of leaving qualitative analysis entirely to AI. Worth five minutes if you use AI to summarise your interviews.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d4" aria-label="Door 4"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Coming soon</span><span class="date"></span></div>
+  <div class="hrow"><span class="bign">4</span><h2>Still wrapping this one</h2></div>
+  <p class="lead" hidden=""></p>
+  <div></div>
+  <p class="">This door doesn’t have its surprise inside yet. Check back in a few days.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d5" aria-label="Door 5"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Podcast</span><span class="date">14 May 2026 · 38 min · UX Research Geeks #72</span></div>
+  <div class="hrow"><span class="bign">5</span><h2>Designing AI products — Vitaly Friedman</h2></div>
+  <p class="lead">Everyone is adding AI to their product. Vitaly Friedman explains why that often makes things worse — and what good AI design looks like instead. I loved this one and wanted to pass on a really good UX podcast to you.</p>
+  <div><div class="pod"><div class="cover"><b>#72</b></div><div class="pmeta"><small>UX Research Geeks · Episode 72</small><strong>Designing AI products</strong><span>with Vitaly Friedman · 38 min</span>
+ <div class="wave" aria-hidden="true"><i style="height:30%;animation-delay:-0.00s"></i><i style="height:55%;animation-delay:-0.13s"></i><i style="height:80%;animation-delay:-0.26s"></i><i style="height:45%;animation-delay:-0.39s"></i><i style="height:95%;animation-delay:-0.52s"></i><i style="height:60%;animation-delay:-0.65s"></i><i style="height:35%;animation-delay:-0.78s"></i><i style="height:70%;animation-delay:-0.91s"></i><i style="height:100%;animation-delay:-1.04s"></i><i style="height:50%;animation-delay:-1.17s"></i><i style="height:40%;animation-delay:-0.10s"></i><i style="height:85%;animation-delay:-0.23s"></i><i style="height:65%;animation-delay:-0.36s"></i><i style="height:30%;animation-delay:-0.49s"></i><i style="height:75%;animation-delay:-0.62s"></i><i style="height:90%;animation-delay:-0.75s"></i><i style="height:45%;animation-delay:-0.88s"></i><i style="height:60%;animation-delay:-1.01s"></i><i style="height:35%;animation-delay:-1.14s"></i><i style="height:80%;animation-delay:-0.07s"></i><i style="height:55%;animation-delay:-0.20s"></i><i style="height:95%;animation-delay:-0.33s"></i><i style="height:40%;animation-delay:-0.46s"></i><i style="height:70%;animation-delay:-0.59s"></i><i style="height:50%;animation-delay:-0.72s"></i><i style="height:30%;animation-delay:-0.85s"></i><i style="height:65%;animation-delay:-0.98s"></i><i style="height:85%;animation-delay:-1.11s"></i></div></div></div>
+ <p class="hear-h">What you’ll hear</p><ol class="hear"><li><span>1</span>Why bolting AI onto broken processes and messy data only amplifies the mess</li><li><span>2</span>Why UX matters more, not less, in the age of AI and agents</li><li><span>3</span>How trust, transparency and guidance make or break an AI feature</li></ol></div>
+  <p class="">Vitaly Friedman is UX lead at the European Parliament and co-founder of Smashing Magazine. Here he talks frankly about the messy reality of designing AI products. Put it on for your commute or a walk.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"><a class="go green" href="https://open.spotify.com/episode/5CzAulCEtZgIU1Lp3GcMT7?si=SYJNb4YZTdms6FEEG4oJ1w" target="_blank" rel="noopener">Spotify ↗</a><a class="go red" href="https://www.youtube.com/watch?v=LPmOY2bcOjk&amp;list=PLHN9Xnxn7keybZVMikX6srZ5ER-Lxcf58&amp;index=11" target="_blank" rel="noopener">YouTube ↗</a><a class="go gold" href="https://podcasts.apple.com/sk/podcast/designing-ai-products-vitaly-friedman-72/id1619307049?i=1000767780031" target="_blank" rel="noopener">Apple Podcasts ↗</a></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d6" aria-label="Door 6"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Follow</span><span class="date">My favourites · Instagram and blogs</span></div>
+  <div class="hrow"><span class="bign">6</span><h2>Accounts and blogs I follow</h2></div>
+  <p class="lead">Your feed can be a little design school. These accounts and blogs keep me curious all year — now they’re yours too.</p>
+  <div><div class="fol"><div class="acc green"><div class="av" aria-hidden="true"><span>AC</span></div><b>@alexandertchristian</b><em>Instagram</em><p>A favourite account for a daily dose of visual inspiration.</p><a class="go green" href="https://www.instagram.com/alexandertchristian" target="_blank" rel="noopener">Follow ↗</a></div><div class="acc red"><div class="av" aria-hidden="true"><span>S</span></div><b>@synsation_</b><em>Instagram</em><p>Short, clear videos that break down UX design, software development and digital tools.</p><a class="go red" href="https://www.instagram.com/synsation_" target="_blank" rel="noopener">Follow ↗</a></div><div class="acc gold"><div class="av" aria-hidden="true"><span>UX</span></div><b>UX Collective</b><em>Blog</em><p>A design publication on Medium packed with stories on UX, product design and research.</p><a class="go gold" href="https://uxdesign.cc/" target="_blank" rel="noopener">Read ↗</a></div></div></div>
+  <p class="">A few social media accounts and blogs I’m subscribed to — follow them for a steady dose of inspiration between meetings.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d7" aria-label="Door 7"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Coming soon</span><span class="date"></span></div>
+  <div class="hrow"><span class="bign">7</span><h2>Still wrapping this one</h2></div>
+  <p class="lead" hidden=""></p>
+  <div></div>
+  <p class="">This door doesn’t have its surprise inside yet. Check back in a few days.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d8" aria-label="Door 8"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Essay</span><span class="date">2026 · UX Collective</span></div>
+  <div class="hrow"><span class="bign">8</span><h2>“Let AI have the average user”</h2></div>
+  <p class="lead">AI can now tell you what the average user does on an average day — quickly and cheaply. So where should real research go? To the bad days, says this essay. I think it’s spot on.</p>
+  <div><div class="bell"><svg viewBox="0 0 600 170" role="img" aria-label="A bell curve: the wide middle is the average user, the two thin tails are the bad days and edge cases">
+ <polygon points="10,150 10,149.9 16,149.8 22,149.8 28,149.7 34,149.6 40,149.5 46,149.4 52,149.2 58,149.0 64,148.8 70,148.4 76,148.1 82,147.6 88,147.0 94,146.3 100,145.5 106,144.6 112,143.4 118,142.1 124,140.6 130,138.8 136,136.8 142,134.6 148,132.0 154,129.2 160,126.0 165,123.2 165,150" fill="#c42530"></polygon><polygon points="165,150 165,123.2 171,119.4 177,115.4 183,111.0 189,106.4 195,101.5 201,96.4 207,91.0 213,85.6 219,80.0 225,74.4 231,68.9 237,63.4 243,58.1 249,53.1 255,48.4 261,44.1 267,40.3 273,37.0 279,34.3 285,32.2 291,30.8 297,30.1 303,30.1 309,30.8 315,32.2 321,34.3 327,37.0 333,40.3 339,44.1 345,48.4 351,53.1 357,58.1 363,63.4 369,68.9 375,74.4 381,80.0 387,85.6 393,91.0 399,96.4 405,101.5 411,106.4 417,111.0 423,115.4 429,119.4 435,123.2 435,123.2 435,150" fill="#cfe9e0"></polygon><polygon points="435,150 435,123.2 441,126.6 447,129.7 453,132.5 459,135.0 465,137.2 471,139.1 477,140.9 483,142.3 489,143.6 495,144.7 501,145.7 507,146.5 513,147.1 519,147.7 525,148.1 531,148.5 537,148.8 543,149.1 549,149.3 555,149.4 561,149.6 567,149.7 573,149.7 579,149.8 585,149.8 590,149.9 590,150" fill="#c42530"></polygon>
+ <polyline points="10,149.9 16,149.8 22,149.8 28,149.7 34,149.6 40,149.5 46,149.4 52,149.2 58,149.0 64,148.8 70,148.4 76,148.1 82,147.6 88,147.0 94,146.3 100,145.5 106,144.6 112,143.4 118,142.1 124,140.6 130,138.8 136,136.8 142,134.6 148,132.0 154,129.2 160,126.0 166,122.6 172,118.8 178,114.7 184,110.3 190,105.6 196,100.7 202,95.5 208,90.1 214,84.7 220,79.1 226,73.5 232,67.9 238,62.5 244,57.3 250,52.3 256,47.7 262,43.4 268,39.7 274,36.5 280,33.9 286,31.9 292,30.6 298,30.0 304,30.2 310,31.0 316,32.5 322,34.7 328,37.5 334,40.9 340,44.8 346,49.2 352,53.9 358,59.0 364,64.3 370,69.8 376,75.4 382,80.9 388,86.5 394,91.9 400,97.2 406,102.3 412,107.2 418,111.8 424,116.1 430,120.1 436,123.8 442,127.1 448,130.2 454,132.9 460,135.4 466,137.5 472,139.4 478,141.1 484,142.6 490,143.8 496,144.9 502,145.8 508,146.6 514,147.2 520,147.8 526,148.2 532,148.6 538,148.9 544,149.1 550,149.3 556,149.5 562,149.6 568,149.7 574,149.7 580,149.8 586,149.9 590,149.9" fill="none" stroke="#13251f" stroke-width="2.2"></polyline>
+ <line x1="10" y1="150" x2="590" y2="150" stroke="#13251f55" stroke-width="1.5"></line>
+ <text x="300" y="120" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#178269">AI</text>
+ <text x="300" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#5b6b64">average day</text>
+ <text x="70" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#951a23">bad days</text>
+ <text x="530" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#951a23">edge cases</text></svg>
+ <div class="bkey"><div><i style="background:#cfe9e0;box-shadow:inset 0 0 0 1.5px #178269"></i><span><b>Let AI have it</b>The average user on an average day</span></div>
+ <div><i style="background:#c42530"></i><span><b>Go there yourself</b>Bad days, workarounds and edge cases</span></div></div></div></div>
+  <p class="">Synthetic research covers the big, predictable middle. Human research earns its keep at the edges: the moments when things break, people improvise and products get really tested.</p>
+  <p>It’s also a way to narrow scope and make research more efficient: when participants are hard to reach, spend the time you get with them on the bad days and edge cases, and leave the typical cases to AI.</p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"><a class="go" href="https://uxdesign.cc/let-ai-have-the-average-user-why-user-research-should-focus-on-bad-days-e7bba55f855f" target="_blank" rel="noopener">Read the essay ↗</a></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d9" aria-label="Door 9"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Coming soon</span><span class="date"></span></div>
+  <div class="hrow"><span class="bign">9</span><h2>Still wrapping this one</h2></div>
+  <p class="lead" hidden=""></p>
+  <div></div>
+  <p class="">This door doesn’t have its surprise inside yet. Check back in a few days.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+<section class="sc" id="d10" aria-label="Door 10"><div class="card">
+  <a class="x" href="#" aria-label="Close">×</a>
+  <div class="top"><span class="tag">Coming soon</span><span class="date"></span></div>
+  <div class="hrow"><span class="bign">10</span><h2>Still wrapping this one</h2></div>
+  <p class="lead" hidden=""></p>
+  <div></div>
+  <p class="">This door doesn’t have its surprise inside yet. Check back in a few days.</p>
+  <p hidden=""></p>
+  <div class="pr" hidden=""><div class="pr-h"><strong>The prompt</strong></div><pre></pre></div>
+  <p class="note" hidden=""></p>
+  <div class="actions"><span class="links"></span>
+   <div class="nav"><a class="ghost" href="#">Close</a></div></div>
+ </div></section>
+</div>
+<dialog id="dlg" aria-labelledby="dh">
+ <div class="card">
+  <button class="x" id="dx" aria-label="Close">×</button>
+  <div class="top"><span class="tag" id="dtag"></span><span class="date" id="ddate"></span></div>
+  <div class="hrow"><span class="bign" id="dn2"></span><h2 id="dh"></h2></div>
+  <p class="lead" id="dhook" hidden></p>
+  <div id="dmedia"></div>
+  <p id="dwhat"></p>
+  <p id="dwhy"></p>
+  <div class="pr" id="dpr" hidden><div class="pr-h"><strong>The prompt</strong><button class="copy" id="dcopy">Copy prompt</button></div><pre id="dprompt"></pre></div>
+  <p class="note" id="dnote" hidden></p>
+  <div class="actions"><span class="links" id="dlinks"></span>
+   <div class="nav"><button class="ghost" id="dclose">Close</button></div></div>
+ </div>
+ <div class="lb" id="lb" hidden><img id="lbimg" alt=""><button class="lbx" id="lbx" aria-label="Close image">×</button></div>
+</dialog>
+
+<script>
+{
+{const n=document.getElementById('nojs');if(n)n.remove();}
+const D=[
+{tag:'Report',when:'11 March 2026',src:'Maze',
+ t:'The Future of User Research 2026',
+ hook:'Research is moving into the boardroom. Maze asked nearly 500 researchers, designers and product people how the craft changed this year — here are the numbers worth knowing.',
+ media:'kpis',kpis:[['22%','of organisations treat research as essential to strategy and operations','up from 8% in 2025'],['66%','report higher demand for research','up from about 55%'],['69%','use AI in at least some studies','up 19% in a year']],
+ w:'AI is now a baseline for running research, so human judgment becomes the differentiator: respondents named interpreting nuance and emotion, ethical decisions and framing research questions as the places people are still essential.',
+ y:'The catch: demand is growing faster than the standards and support that keep research credible — product managers, marketers and market researchers are running more of their own studies.',
+ q:'Where does your team sit in these numbers — and who outside research is running studies at your company?',
+ links:[{l:'Read the report',u:'https://maze.co/resources/user-research-report/'},{l:'Key takeaways on the Maze blog',u:'https://maze.co/blog/future-user-research-2026/',k:'tert'}]},
+{tag:'Industry',when:'January → September 2026',src:'Listen Labs · Salesforce',
+ t:'Listen Labs: from Series B to Salesforce',
+ hook:'The research story of the year happened in a boardroom: an AI-interview startup went from a $500M valuation to a reported $2B acquisition in nine months.',
+ media:'tl',tl:[['January 2026','$69M Series B','Led by Ribbit Capital, valuing the company at over $500M. Listen said it had already interviewed more than a million people with AI.'],['29 September 2026','Salesforce signs to acquire it','Terms weren’t disclosed; many outlets reported about $2B. Listen Labs joins Salesforce AI Labs to give its AI agents customer context.','hot']],
+ w:'Listen Labs designs studies, recruits participants from its panel, runs AI-moderated interviews and analyses the answers — and, like Dovetail, also builds “digital twins” of customers.',
+ y:'Why it matters: the voice of the customer is turning into context for CRM systems and AI agents, not just a researcher’s report.',
+ q:'If customer insights live inside the CRM and AI agents, what becomes the researcher’s job?',
+ links:[{l:'Read about the deal',u:'https://martech.org/salesforce-buys-ai-customer-research-startup-listen-labs/'}]},
+{tag:'Video',when:'26 January 2026',src:'NNgroup on YouTube',
+ t:'Don’t Outsource Analysis to AI',
+ w:'A short Nielsen Norman Group video on the risks of leaving qualitative analysis entirely to AI. Worth five minutes if you use AI to summarise your interviews.',
+ q:'What do you think about the quality of AI summaries of interviews?',
+ u:'https://www.youtube.com/watch?v=ktMVQWdes8Y&t=3s',media:'yt',yt:'ktMVQWdes8Y',start:3,links:[]},
+{tag:'Study',when:'16 October 2026',src:'Nielsen Norman Group',
+ t:'Synthetic users vs human respondents',
+ hook:'Can AI respondents stand in for real people? NN/g put the same survey question to 604 professionals and 120 synthetic ones.',
+ media:'vs',vs:{h:'Distinct answers to the same question',rows:[['Humans (604 people)',100,'50+',1],['Synthetic users (120)',22,'≈ 12']]},
+ w:'Both groups reached the same headline: UX is the dominant name for the field. But the synthetic answers collapsed into about a dozen labels and missed every unusual one — and they blurred the differences between roles.',
+ y:'NN/g’s verdict: synthetic data can be enough if you only need the most common answer, but use people to find the less common responses, unexpected terminology and emerging themes. Synthetic findings are a starting point for hypotheses, not evidence.',
+ q:'Where would the “most common answer” be enough for you — and where is the long tail the whole point?',
+ links:[{l:'Read the article',u:'https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/'}]},
+{tag:'Podcast',when:'14 May 2026 · 38 min',src:'UX Research Geeks #72',
+ t:'Designing AI products — Vitaly Friedman',
+ hook:'Everyone is adding AI to their product. Vitaly Friedman explains why that often makes things worse — and what good AI design looks like instead. I loved this one and wanted to pass on a really good UX podcast to you.',
+ media:'pod',
+ w:'Vitaly Friedman is UX lead at the European Parliament and co-founder of Smashing Magazine. Here he talks frankly about the messy reality of designing AI products. Put it on for your commute or a walk.',
+ y:'',
+ q:'Where would AI in your product amplify a data or process problem you haven’t fixed yet?',
+ links:[{l:'Spotify',u:'https://open.spotify.com/episode/5CzAulCEtZgIU1Lp3GcMT7?si=SYJNb4YZTdms6FEEG4oJ1w',k:'green'},
+        {l:'YouTube',u:'https://www.youtube.com/watch?v=LPmOY2bcOjk&list=PLHN9Xnxn7keybZVMikX6srZ5ER-Lxcf58&index=11',k:'red'},
+        {l:'Apple Podcasts',u:'https://podcasts.apple.com/sk/podcast/designing-ai-products-vitaly-friedman-72/id1619307049?i=1000767780031',k:'gold'}]},
+{tag:'Follow',when:'My favourites',src:'Instagram and blogs',
+ t:'Accounts and blogs I follow',
+ hook:'Your feed can be a little design school. These accounts and blogs keep me curious all year — now they’re yours too.',
+ media:'follow',
+ w:'A few social media accounts and blogs I’m subscribed to — follow them for a steady dose of inspiration between meetings.',
+ y:'',
+ q:'Which accounts or blogs would you add to this list?',
+ links:[],
+ accts:[{h:'@alexandertchristian',m:'AC',p:'Instagram',d:'A favourite account for a daily dose of visual inspiration.',u:'https://www.instagram.com/alexandertchristian',k:'green',b:'Follow'},
+        {h:'@synsation_',m:'S',p:'Instagram',d:'Short, clear videos that break down UX design, software development and digital tools.',u:'https://www.instagram.com/synsation_',k:'red',b:'Follow'},
+        {h:'UX Collective',m:'UX',p:'Blog',d:'A design publication on Medium packed with stories on UX, product design and research.',u:'https://uxdesign.cc/',k:'gold',b:'Read'}]},
+{tag:'Tool',when:'26 August 2026',src:'Dovetail',
+ t:'Dovetail update: digital twins you can build today',
+ hook:'Personas describe your customers; digital twins let you talk to them. Dovetail’s twins are chat-based replicas of a segment, persona or role, built from your own interviews, calls and tickets.',
+ media:'list',list:{h:'Three twins worth trying',items:[['Research self-serve.','Point stakeholders to a twin of your completed research for repeat questions, and save researchers for questions only a new study can answer.'],['Concept check.','Upload a wireframe to a power-user twin for a quick read before you book usability sessions.'],['Internal expert.','Capture a colleague’s knowledge so the team can ask it while they’re away.']]},
+ w:'Dovetail’s own tips: scope each twin narrowly to one segment, project or person; keep it fed with newly tagged data; and check that every answer cites its source conversation.',
+ y:'And the most useful rule: if the twin can’t answer, that’s your signal that a real study is needed.',
+ q:'How is a twin built from your own research different from the synthetic users behind door 4?',
+ links:[{l:'Read the article',u:'https://dovetail.com/blog/9-digital-twins-you-can-build-today/'}]},
+{tag:'Essay',when:'2026',src:'UX Collective',
+ t:'“Let AI have the average user”',
+ hook:'AI can now tell you what the average user does on an average day — quickly and cheaply. So where should real research go? To the bad days, says this essay. I think it’s spot on.',
+ media:'essay',
+ w:'Synthetic research covers the big, predictable middle. Human research earns its keep at the edges: the moments when things break, people improvise and products get really tested.',
+ y:'It’s also a way to narrow scope and make research more efficient: when participants are hard to reach, spend the time you get with them on the bad days and edge cases, and leave the typical cases to AI.',
+ q:'Which of your users’ bad days have you never observed first-hand?',
+ links:[{l:'Read the essay',u:'https://uxdesign.cc/let-ai-have-the-average-user-why-user-research-should-focus-on-bad-days-e7bba55f855f'}],
+ u:'https://uxdesign.cc/let-ai-have-the-average-user-why-user-research-should-focus-on-bad-days-e7bba55f855f'},
+{tag:'Podcast',when:'7 April 2026 · 35 min',src:'UX Research Geeks #70',
+ t:'Contextual research renaissance — Leisa Reichelt',
+ hook:'What is left for researchers when AI does the summarising? Leisa Reichelt — formerly Head of Research and Insights at Atlassian and a research lead in the UK government — has an optimistic answer.',
+ media:'pod',pod:{n:70,title:'Contextual research renaissance in the AI era',guest:'Leisa Reichelt',len:'35 min',hear:['How faster build-measure-learn cycles change where research fits','The role of UX researchers in 2026: filling the “judgment gap”','Keeping research quality high when you work with AI']},
+ w:'Her argument: the value of researchers shifts towards deep, longitudinal human observation — the kind of context machines can’t replicate. A good one for a walk.',
+ y:'',
+ q:'When did you last observe users in their own context, not on a call?',
+ links:[{l:'Listen on UXtweak',u:'https://www.uxtweak.com/podcast/leisa-reichelt-contextual-research-renaissance-in-ai-era/',k:'green'},{l:'Pocket Casts',u:'https://pocketcasts.com/podcast/ux-research-geeks/15ec80a0-a3a9-013a-d897-0acc26574db2/contextual-research-renaissance-in-ai-era-leisa-reichelt-70/e3d13c48-e0ec-4bc2-bfff-5f301bed7894',k:'red'}]},
+{tag:'Quiz',when:'Last door',src:'5 questions',
+ t:'How well did you read the calendar?',
+ hook:'Five quick questions about what’s behind the other doors. No pressure — the answers are one click away.',
+ media:'quiz',quiz:[
+  {q:'NN/g’s humans gave 50+ distinct answers. About how many did the synthetic respondents give?',o:['About 12','About 30','About 50'],a:0,x:'The synthetic answers collapsed into about a dozen labels (door 4).'},
+  {q:'In Maze’s 2026 report, in what share of organisations is research essential to strategy?',o:['8%','22%','69%'],a:1,x:'22%, up from 8% a year earlier. 69% is the share using AI in their studies (door 1).'},
+  {q:'Which AI-interview startup did Salesforce agree to acquire?',o:['Dovetail','Maze','Listen Labs'],a:2,x:'Listen Labs, in September 2026 (door 2).'},
+  {q:'Where should human research focus, according to the essay “Let AI have the average user”?',o:['The average day','Bad days and edge cases','Large surveys'],a:1,x:'Leave the predictable middle to AI and go to the edges yourself (door 8).'},
+  {q:'What does the NN/g video say you shouldn’t outsource to AI?',o:['Recruiting','Analysis','Scheduling'],a:1,x:'Qualitative analysis — “Don’t Outsource Analysis to AI” (door 3).'}],
+ w:'',y:'',
+ q:'Which door changed your mind about something this year?'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let opened=[],cur=0;
+try{opened=JSON.parse(localStorage.getItem('uxresearch-advent-2026')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('uxresearch-advent-2026',JSON.stringify(opened))}catch(e){}};
+// door number -> grid area (shuffled like a real advent calendar) and its shape
+const AREA=['a','h','d','g','f','b','j','c','i','e'];
+const SHAPE={a:'big red',b:'sm',c:'big',d:'tall red',e:'sm red',f:'tall',g:'big',h:'tall',i:'wide red',j:'wide'};
+const POS=AREA.map(x=>SHAPE[x]);
+const HOLLY=[];
+// string of lights
+{const cols=['#e8453c','#f2c14e','#5fbf8a','#f3f6f2','#7fb3ff'];let s='<path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" stroke="#0a1f18" stroke-width="2.5" fill="none"/>';
+ for(let k=0;k<24;k++){const x=25+k*50,y=k%2?10:22;s+=`<rect x="${x-3}" y="${y-4}" width="6" height="6" rx="1" fill="#0a1f18"/><ellipse class="b" cx="${x}" cy="${y+8}" rx="6" ry="9" fill="${cols[k%cols.length]}"/>`}
+ document.getElementById('lights').innerHTML=s;}
+// snow
+{let s='';for(let k=0;k<40;k++){const z=2+Math.random()*4;s+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s;opacity:${(.35+Math.random()*.5).toFixed(2)}"></i>`}
+ document.getElementById('snow').innerHTML=s;}
+function render(){
+ $('board').innerHTML=D.map((it,i)=>`<div class="slot ${POS[i]}${opened.includes(i)?' open':''}${it?'':' soon'}" style="grid-area:${AREA[i]}" data-i="${i}">
+   <div class="inside">${it?`<small>${esc(it.tag)}</small><b>${esc(it.t)}</b>`:'<small>Coming soon</small><b>Still wrapping this one</b>'}</div>
+   <button class="door" data-i="${i}" aria-label="Open door ${i+1}"><span class="num">${i+1}</span></button>${HOLLY.includes(AREA[i])?'<svg class="holly" viewBox="0 0 60 48" aria-hidden="true"><use href="#holly"/></svg>':''}</div>`).join('');
+ progress();
+}
+function progress(){
+ const n=opened.length;$('prog').textContent=`${n} of ${D.length} doors opened`;
+ $('finale').hidden=n<D.length;
+}
+const CAN_EMBED=true;
+const VIDEO=it=>CAN_EMBED?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(it.yt)}?start=${it.start||0}&rel=0" title="${esc(it.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${VLINK(it)}`
+ :`<a class="vid vposter" href="${esc(it.u)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span class="vt">${esc(it.t)}<small>Watch on YouTube ↗</small></span></a>${VLINK(it)}`;
+const VLINK=it=>`<div class="vlink"><a class="go" href="${esc(it.u)}" target="_blank" rel="noopener">Open on YouTube ↗</a></div>`;
+const POD=(it={})=>{const P=it.pod||{n:72,title:'Designing AI products',guest:'Vitaly Friedman',len:'38 min',hear:['Why bolting AI onto broken processes and messy data only amplifies the mess','Why UX matters more, not less, in the age of AI and agents','How trust, transparency and guidance make or break an AI feature']};const H=[30,55,80,45,95,60,35,70,100,50,40,85,65,30,75,90,45,60,35,80,55,95,40,70,50,30,65,85];
+ const hear=P.hear;
+ return `<div class="pod"><div class="cover"><b>#${P.n}</b></div><div class="pmeta"><small>UX Research Geeks · Episode ${P.n}</small><strong>${esc(P.title)}</strong><span>with ${esc(P.guest)} · ${esc(P.len)}</span>
+ <div class="wave" aria-hidden="true">${H.map((h,k)=>`<i style="height:${h}%;animation-delay:-${(k*0.13%1.2).toFixed(2)}s"></i>`).join('')}</div></div></div>
+ <p class="hear-h">What you’ll hear</p><ol class="hear">${hear.map((x,k)=>`<li><span>${k+1}</span>${esc(x)}</li>`).join('')}</ol>`};
+const KPIS=it=>`<div class="kpis">${it.kpis.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span>${k[2]?`<small>${esc(k[2])}</small>`:''}</div>`).join('')}</div>`;
+const TL=it=>`<ol class="tl">${it.tl.map(t=>`<li class="${t[3]||''}"><span class="tl-d">${esc(t[0])}</span><div><b>${esc(t[1])}</b>${esc(t[2])}</div></li>`).join('')}</ol>`;
+const VS=it=>`<div class="st"><h3>${esc(it.vs.h)}</h3><div class="ar">${it.vs.rows.map(r=>`<b>${esc(r[0])}</b><span class="bar"><i style="width:${r[1]}%;${r[3]?'background:linear-gradient(90deg,#9fd3bd,#178269)':''}"></i></span><em>${esc(r[2])}</em>`).join('')}</div></div>`;
+const LIST=it=>`<p class="hear-h">${esc(it.list.h)}</p><ol class="hear">${it.list.items.map((x,k)=>`<li><span>${k+1}</span><div>${x[0]?`<b>${esc(x[0])}</b> `:''}${esc(x[1])}</div></li>`).join('')}</ol>`;
+const QUIZ=it=>`<div class="quiz" id="quiz">${it.quiz.map((q,k)=>`<fieldset class="qq" data-k="${k}"><legend><span>${k+1}</span>${esc(q.q)}</legend><div class="qo">${q.o.map((o,j)=>`<button type="button" class="qb" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="qf" hidden></p></fieldset>`).join('')}<p class="qs" id="qscore" aria-live="polite"></p></div>`;
+const FOLLOW=it=>`<div class="fol">${it.accts.map(a=>`<div class="acc ${a.k}"><div class="av" aria-hidden="true"><span>${esc(a.m)}</span></div><b>${esc(a.h)}</b><em>${esc(a.p)}</em><p>${esc(a.d)}</p><a class="go ${a.k}" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.b)} ↗</a></div>`).join('')}</div>`;
+const ESSAY=()=>{const W=600,H=170,B=150,g=x=>Math.exp(-((x-300)**2)/(2*78**2));
+ const pts=a=>a.map(x=>`${x},${(B-g(x)*120).toFixed(1)}`).join(' ');
+ const r=(a,b)=>{const xs=[];for(let x=a;x<=b;x+=6)xs.push(x);xs.push(b);return xs};
+ const area=(a,b,c)=>`<polygon points="${a},${B} ${pts(r(a,b))} ${b},${B}" fill="${c}"/>`;
+ return `<div class="bell"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A bell curve: the wide middle is the average user, the two thin tails are the bad days and edge cases">
+ ${area(10,165,'#c42530')}${area(165,435,'#cfe9e0')}${area(435,590,'#c42530')}
+ <polyline points="${pts(r(10,590))}" fill="none" stroke="#13251f" stroke-width="2.2"/>
+ <line x1="10" y1="${B}" x2="590" y2="${B}" stroke="#13251f55" stroke-width="1.5"/>
+ <text x="300" y="${B-30}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#178269">AI</text>
+ <text x="300" y="${B+16}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#5b6b64">average day</text>
+ <text x="70" y="${B+16}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#951a23">bad days</text>
+ <text x="530" y="${B+16}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#951a23">edge cases</text></svg>
+ <div class="bkey"><div><i style="background:#cfe9e0;box-shadow:inset 0 0 0 1.5px #178269"></i><span><b>Let AI have it</b>The average user on an average day</span></div>
+ <div><i style="background:#c42530"></i><span><b>Go there yourself</b>Bad days, workarounds and edge cases</span></div></div></div>`};
+const SOON={tag:'Coming soon',when:'',src:'',t:'Still wrapping this one',w:'This door doesn’t have its surprise inside yet. Check back in a few days.',y:'',q:'While you wait: what’s one thing from 2026 you think should be behind this door?',u:''};
+function show(i){
+ cur=i;const it=D[i]||SOON;
+ $('dtag').textContent=it.tag;$('ddate').textContent=[it.when,it.src].filter(Boolean).join(' · ');
+ $('dh').textContent=it.t;$('dwhat').textContent=it.w;$('dwhat').className=it.wsmall?'fine':'';$('dwhat').hidden=!it.w;$('dtag').hidden=!!it.hideMeta;$('ddate').hidden=!!it.hideMeta;$('dlg').querySelector('.card').classList.toggle('nometa',!!it.hideMeta);$('dn2').textContent=i+1;$('dwhy').textContent=it.y;$('dwhy').hidden=!it.y;$('dpr').hidden=!it.prompt;$('dprompt').textContent=it.prompt||'';$('dcopy').textContent='Copy prompt';
+ const L=it.links||(it.u?[{l:'Open',u:it.u}]:[]);$('dlinks').innerHTML=L.map((x,k)=>`<a class="${x.k==='tert'?'tert':x.k?'go '+x.k:'go'+(k?' alt':'')}" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`).join('');
+ $('dhook').hidden=!it.hook;$('dhook').textContent=it.hook||'';$('dlg').classList.remove('wide');
+ $('dmedia').innerHTML=it.media==='yt'?VIDEO(it):it.media==='pod'?POD(it):it.media==='follow'?FOLLOW(it):it.media==='essay'?ESSAY():it.media==='kpis'?KPIS(it):it.media==='tl'?TL(it):it.media==='vs'?VS(it):it.media==='list'?LIST(it):it.media==='quiz'?QUIZ(it):'';
+  const wb=$('dwide');if(wb)wb.onclick=()=>{const w=$('dlg').classList.toggle('wide');wb.textContent=w?'Smaller view':'Full screen'};$('dnote').hidden=!it.note;$('dnote').textContent=it.note||'';
+ const d=$('dlg');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+}
+function openDoor(i){
+ const s=document.querySelector(`.slot[data-i="${i}"]`);
+ if(s&&!s.classList.contains('open')){s.classList.add('open');if(!opened.includes(i)){opened.push(i);save();progress();if(opened.length===D.length)setTimeout(()=>$('finale').scrollIntoView({behavior:'smooth',block:'center'}),900)}return true}
+ return false;
+}
+$('board').addEventListener('click',e=>{
+ const s=e.target.closest('.slot');if(!s)return;const i=+s.dataset.i;
+ if(openDoor(i))setTimeout(()=>show(i),550);else show(i);
+});
+const lbClose=()=>{$('lb').hidden=true;$('lbimg').removeAttribute('src')};
+$('dmedia').addEventListener('click',e=>{const z=e.target.closest('.zoom');if(!z)return;const im=z.querySelector('img');$('lbimg').src=im.src;$('lbimg').alt=im.alt;$('lb').hidden=false;$('lbx').focus()});
+$('dmedia').addEventListener('click',e=>{const b=e.target.closest('.qb');if(!b)return;const f=b.closest('.qq');if(f.dataset.done)return;
+ const it=D[cur];const q=it.quiz[+f.dataset.k];const j=+b.dataset.j;f.dataset.done='1';
+ f.querySelectorAll('.qb').forEach((x,n)=>{x.disabled=true;if(n===q.a)x.classList.add('ok');else if(n===j)x.classList.add('no')});
+ const p=f.querySelector('.qf');p.hidden=false;p.textContent=(j===q.a?'Right! ':'Not quite. ')+q.x;
+ const all=[...document.querySelectorAll('#quiz .qq')];const done=all.filter(x=>x.dataset.done);
+ if(done.length===all.length){const ok=document.querySelectorAll('#quiz .qb.ok').length-all.filter(x=>x.querySelector('.qb.no')).length*0;const score=all.filter(x=>!x.querySelector('.qb.no')).length;$('qscore').textContent=`You got ${score} of ${all.length}. `+(score===all.length?'Perfect — you clearly opened every door.':'Open the doors again for the answers you missed.')}});
+$('lb').onclick=lbClose;
+$('dlg').addEventListener('cancel',e=>{if(!$('lb').hidden){e.preventDefault();lbClose()}});
+const close=()=>{lbClose();$('dmedia').innerHTML='';try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}};
+const step=n=>{const i=(cur+n+D.length)%D.length;openDoor(i);show(i)};
+$('dx').onclick=close;
+$('dcopy').onclick=async()=>{const b=$('dcopy');try{await navigator.clipboard.writeText($('dprompt').textContent);b.textContent='Copied ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('dprompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl/⌘+C'}};
+$('dclose').onclick=close;
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});
+$('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('reset').onclick=()=>{opened=[];save();render()};
+render();
+{const h=/^#d(\d+)$/.exec(location.hash);if(h&&+h[1]>=1&&+h[1]<=D.length){history.replaceState(null,'',location.pathname);openDoor(+h[1]-1);show(+h[1]-1)}}
+window.__show=show;
+}
+</script>
+</body>
+</html>
